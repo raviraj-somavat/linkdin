@@ -1,18 +1,19 @@
 import React, { useContext,useState } from 'react'
 import { Link ,useNavigate} from 'react-router-dom'
-import axios from 'axios'
-
 import { AuthDataContext } from '../context/AuthContext'
+import axios from 'axios'
 const Signup = () => {
   let { serverUrl } =useContext(AuthDataContext)
   const navigate = useNavigate()
   const [username, setUsername] = useState('')
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
 
 const HandleSignup = async () => {
   try {
@@ -41,8 +42,10 @@ const HandleSignup = async () => {
     setPassword('');
 
     navigate('/');
+    setError(null);
 
   } catch (error) {
+    setError(error.response?.data || error.message);
     console.error(
       'Error during signup:',
       error.response?.data || error.message
@@ -95,6 +98,7 @@ const HandleSignup = async () => {
               </button>
             </div>
           </label>
+          {error && <p className='text-red-500 bg-red-100 border flex justify-center items-center p-2  rounded-md border-red-500 text-sm'>{error}</p>}
           <button disabled={loading} type='submit' className='primary justify-around bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'>
            {loading ? 'Signing Up...' : 'Sign Up'}
           </button>
