@@ -48,7 +48,7 @@ export const login = async (req, res) => {
         if(!isMatch){
            return res.status(400).json({message:"incorrect password"})
         }
-        let token=gentoken(user._id)
+        let token = gentoken(user._id, "7d")
         res.cookie("token",token,{
             httpOnly:true,
             secure:process.env.NODE_ENV==="production",
@@ -60,12 +60,16 @@ export const login = async (req, res) => {
 
     } catch (error) {
         console.log(`error :${error}`)
-        return res.status(500).json({message:"logout error"})
+        return res.status(500).json({message:"login error"})
     }
 }
 export const logOut=(req,res)=>{
     try{
-        res.clearCookie("token")
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict"
+        })
         res.status(200).json({massege:"logut succeessfully"})
     }catch(error){
         console.log(error)

@@ -1,18 +1,16 @@
-import React from 'react'
-import {createContext} from 'react'
+import React, { createContext } from 'react'
 
 export const AuthDataContext = createContext()
+
 const AuthContext = ({ children }) => {
-  let serverUrl ='http://localhost:8000'
-  let value = {
+  const serverUrl = 'http://localhost:8000'
+  const value = {
     serverUrl
   }
   return (
-    <div>
-        <AuthDataContext.Provider value={value}>
-        {children}
-        </AuthDataContext.Provider>
-    </div>
+    <AuthDataContext.Provider value={value}>
+      {children}
+    </AuthDataContext.Provider>
   )
 }
 

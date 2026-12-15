@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
-const generateToken = (userId) => {
+const generateToken = (userId, expiresIn = "7d") => {
     try {
-        let token = jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: "1d" });
+        let token = jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn });
         return token;
     } catch (error) {
         console.error(error);
