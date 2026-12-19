@@ -34,8 +34,7 @@ const ProfileDropdown = () => {
   const handleSignOut = async () => {
     setIsOpen(false);
     try {
-      // Optional: hit your backend logout route if you have one
-      await axios.post(`${serverUrl}/api/auth/logout`, {}, { withCredentials: true });
+      await axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
     } catch (error) {
       console.error('Logout error:', error);
     } finally {
